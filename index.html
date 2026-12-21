@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Simulasi TKA</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Latihan dan simulasi TKA SD, SMP, dan SMA dengan waktu 75 menit, perkiraan nilai, dan pembahasan setiap soal.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1513);--kartu:light-dark(#fff,#14211e);--ink:light-dark(#10201c,#e8f2ef);--redup:light-dark(#4d615b,#a3b8b2);--garis:light-dark(#d5e0dd,#2b3d38);--muda:light-dark(#e6f3f0,#1b302b);--h:#0b8068;--ht:light-dark(#0a6b57,#5fd0b4);--kun:#f7c62f;--salah:light-dark(#b3261e,#ff9c94);--sm:light-dark(#fdecea,#3a1d1b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}h2{font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.2;letter-spacing:-.01em}h3{font-size:19px;font-weight:700;line-height:1.35}
+a{color:var(--ht)}.w{max-width:1180px;margin:auto;padding-inline:max(5vw,16px)}[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}button,a.tb{cursor:pointer;min-height:46px;padding:9px 20px;border-radius:9px;border:1.5px solid var(--garis);background:var(--kartu);font-weight:600;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center}
+button:hover,a.tb:hover{border-color:var(--h)}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--kun);outline-offset:2px}
+button.ut,a.tb.ut{background:var(--h);border-color:var(--h);color:#fff}button.ut:hover,a.tb.ut:hover{background:#096a56}.baris{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+.g-atas{background:var(--h);padding-block:20px 56px}.g-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;font-weight:700;margin-bottom:clamp(24px,5vw,52px)}.g-bar a{color:#fff;text-decoration:none}.g-bar button,button.g-t,a.tb.g-t{background:transparent;color:#fff;border-color:#ffffffa0}
+.g-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}.g-duo .kiri{color:#fff;display:grid;gap:18px}.g-duo .kiri p{font-size:18px;max-width:36em}.g-kun{background:var(--kun);border-color:var(--kun);color:#1b1a05}
+.g-k{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:clamp(18px,2.6vw,30px);display:grid;gap:16px;align-content:start}.g-l{max-width:620px;margin:auto}
+.g-op{display:flex;gap:13px;text-align:left;justify-content:flex-start;width:100%;font-weight:400}.g-op b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--muda);font-size:14px}.g-op:disabled{opacity:1}.g-op.ok{border-color:var(--h);background:var(--muda)}.g-op.no{border-color:var(--salah);background:var(--sm)}.g-ops{display:grid;gap:10px}.g-bh{background:var(--muda);border-radius:9px;padding:14px 16px}
+.g-seg{display:flex;gap:8px;flex-wrap:wrap}.g-seg button{background:transparent;color:#fff;border-color:#ffffff90}.g-seg button[aria-pressed=true]{background:#fff;color:#0a5f4d;border-color:#fff}
+#g-sim button{background:var(--kun);border-color:var(--kun);color:#1b1a05}#g-sim button:hover{background:#ffd75a}.g-cta{margin-top:6px;padding-top:20px;border-top:1px solid #ffffff40}.g-cta button{min-height:50px;font-size:16px}button.g-don{background:#fff;border-color:#fff;color:#075c4a;font-weight:700}button.g-don:hover{background:#e6f3f0;border-color:#e6f3f0}button.g-kode{background:transparent;border:2px solid #fff;color:#fff}button.g-kode:hover{background:#ffffff1f;border-color:#fff}.g-duo .kiri .g-link{color:#fff;font-weight:600;min-height:44px}
+.g-sub{margin-top:8px;max-width:62ch;color:var(--redup)}.g-mu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:26px}.g-mu>div{border:1.5px solid var(--garis);border-radius:14px;padding:24px;display:grid;gap:16px;align-content:start;background:var(--kartu)}.g-mu .ket{color:var(--redup)}.g-lt{display:grid;gap:8px}.g-lt button{justify-content:space-between;gap:12px;text-align:left;width:100%}.g-lt span{font-weight:500;color:var(--redup);font-size:14px;flex:none}
+.g-tiga{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:22px}.g-tiga>div{background:var(--muda);border-radius:12px;padding:20px;display:grid;gap:8px;align-content:start}
+.g-s{padding-block:clamp(36px,5vw,60px) 0}.g-s ol{margin:18px 0 0;padding-left:22px;display:grid;gap:8px}.g-atr{background:var(--muda);margin-top:52px;padding-block:52px}.g-atr dl{margin:26px 0 0;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr)}.g-atr dt,.g-atr dd{margin:0;padding:13px 0;border-top:1px solid var(--garis)}.g-atr dt{font-weight:700;padding-right:16px}.g-cat{margin-top:28px;display:grid;gap:10px;max-width:72ch}.g-cat ul{margin:0;padding-left:20px;display:grid;gap:6px}@media(max-width:640px){.g-atr dl{grid-template-columns:minmax(0,1fr)}.g-atr dd{border:0;padding-top:0}.g-atr dt{padding-bottom:2px}}#g-ke-aturan{font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:10px 4px}
+.g-f{padding-block:24px 48px;font-size:15px;color:var(--redup);display:grid;gap:10px}.g-f p{max-width:80ch}.g-link{border:0;background:none;padding:0;color:inherit;text-decoration:underline;font-weight:400}
+#g-pintu label,dialog label,.g-lab{font-weight:700;font-size:15px;display:block;margin-bottom:6px}.g-i{width:100%;min-height:48px;border:1.5px solid var(--garis);border-radius:9px;padding:9px 13px;background:var(--bg);font-size:16px}.g-m{color:var(--redup);font-size:14px}.g-e{color:var(--salah);font-weight:600}.g-e:empty{display:none}
+.g-nom{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:12px}.g-nom button[aria-pressed=true],.g-tab [aria-pressed=true]{background:var(--h);border-color:var(--h);color:#fff}.g-tot{font-size:36px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}#g-qr{max-width:280px;width:100%;border-radius:10px;background:#fff}
+#g-pintu label.g-cek{display:flex;gap:12px;align-items:flex-start;font-weight:400}.g-cek input{width:24px;height:24px;flex:none;accent-color:var(--h)}
+#g-akun{background:#075c4a;color:#fff;font-size:14px}#g-akun.habis{background:var(--kun);color:#1b1a05}#g-akun.habis button{color:inherit;border-color:#1b1a0580}.g-jalan{height:8px;border-radius:4px;background:var(--muda);overflow:hidden}.g-jalan i{display:block;height:100%;width:35%;border-radius:4px;background:var(--h);animation:g-j 1.3s ease-in-out infinite alternate}@keyframes g-j{to{transform:translateX(186%)}}#g-akun .w{flex-wrap:wrap;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:6px}#g-akun button{background:transparent;color:#fff;border-color:#ffffffa0;min-height:44px;padding:6px 14px}body:has(#layar:not([hidden])) #g-akun{display:none}
+.g-kep{background:var(--h);color:#fff;padding-block:20px}.g-kep .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}.g-tab{margin-top:20px}.g-dn{border-bottom:1px solid var(--garis);padding-block:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:center;overflow-wrap:anywhere}.g-dn .u{font-size:20px;font-weight:800}.g-cap{display:inline-block;border-radius:6px;padding:2px 10px;font-size:14px;background:var(--muda)}.g-cap.Menunggu{background:var(--kun);color:#1b1a05}
+dialog{border:0;border-radius:14px;padding:24px;width:min(560px,94vw);background:var(--kartu);color:var(--ink)}dialog::backdrop{background:#0009}dialog>*+*{margin-top:14px}dialog textarea{width:100%;min-height:200px;border:1.5px solid var(--garis);border-radius:9px;padding:10px;background:var(--bg)}dialog img{max-width:100%;display:block}
+@media(max-width:820px){.g-duo,.g-dn{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+
+<div id="g-pintu"><div class="g-atas"><div class="w">
+<div class="g-bar"><a href="./" id="g-merek" target="_top">Simulasi TKA</a><span class="baris"><a href="#g-aturan" id="g-ke-aturan">Dasar aturan</a><button type="button" data-ke="masuk">Masuk</button></span></div>
+
+<div id="g-v-depan" class="g-duo"><div class="kiri"><h1>Latihan TKA SD, SMP, dan SMA dengan simulasi ujian</h1>
+<p>Simulasi 75 menit untuk setiap mata uji, latihan per materi, perkiraan nilai, dan pembahasan setiap soal. Akses dibuka dengan donasi.</p>
+<div class="g-seg" role="group" aria-label="Pilih jenjang"><button data-j="SD" aria-pressed="true">SD/MI kelas 6</button><button data-j="SMP" aria-pressed="false">SMP/MTs kelas 9</button><button data-j="SMA" aria-pressed="false">SMA/SMK kelas 12</button></div>
+<div class="baris" id="g-sim"></div>
+<div class="baris g-cta"><button type="button" class="g-don" data-ke="donasi">Donasi dan dapatkan akses</button><button type="button" class="g-kode" data-ke="masuk">Saya punya kode</button></div></div>
+<div class="g-k" id="g-coba" aria-live="polite"></div></div>
+
+<div id="g-v-donasi" class="g-l" hidden><form class="g-k" id="g-f-donasi"><h2>Donasi dan akses</h2><p id="g-tujuan">Memuat data donasi …</p><p class="g-m" id="g-masa"></p>
+<div><span class="g-lab">Nominal donasi</span><div class="g-nom" id="g-nom"></div><label for="g-nominal">Atau tulis sendiri (Rp)</label><input class="g-i" id="g-nominal" inputmode="numeric" autocomplete="off"></div>
+<div><label for="g-nama">Nama lengkap</label><input class="g-i" id="g-nama" autocomplete="name" maxlength="60"></div>
+<div><label for="g-email">Email (kode akses dikirim ke sini)</label><input class="g-i" id="g-email" type="email" autocomplete="email" maxlength="99"></div>
+<div><label for="g-wa">Nomor WhatsApp (boleh kosong)</label><input class="g-i" id="g-wa" inputmode="tel" autocomplete="tel" maxlength="20"></div>
+<div hidden><input id="g-situs" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
+<label class="g-cek"><input type="checkbox" id="g-setuju"><span>Saya setuju data di atas dan bukti transfer dipakai pengelola untuk memeriksa donasi dan mengelola akses saya. Jika peserta masih anak-anak, formulir ini diisi oleh orang tua atau wali.</span></label>
+<p class="g-e" role="alert" id="g-e-donasi"></p><div class="baris"><button class="ut">Lanjut ke pembayaran</button><button type="button" data-ke="depan">Kembali</button></div></form></div>
+
+<div id="g-v-bayar" class="g-l" hidden><div class="g-k"><h2>Transfer donasi Anda</h2><div><span class="g-m">Transfer tepat sejumlah</span><div class="g-tot" id="g-total"></div></div><p class="g-m">Angka terakhir membantu pengelola mengenali transfer Anda, jadi jangan dibulatkan.</p>
+<div id="g-rek"><span class="g-lab">Tujuan transfer</span><p id="g-rekening" style="font-size:18px;font-weight:700;white-space:pre-line;overflow-wrap:anywhere"></p></div><div id="g-qris"><span class="g-lab">Pindai QRIS</span><img id="g-qr" alt="Kode QRIS pengelola"></div>
+<div><label for="g-bukti">Foto atau tangkapan layar bukti transfer</label><input class="g-i" type="file" id="g-bukti" accept="image/*"></div><p class="g-e" role="alert" id="g-e-bukti"></p>
+<div class="baris"><button class="ut" id="g-kirim">Kirim bukti</button><button type="button" id="g-batal">Batalkan dan kembali</button></div><p class="g-m">Nomor donasi: <b id="g-id"></b></p></div></div>
+
+<div id="g-v-tunggu" class="g-l" hidden><div class="g-k"><h2>Bukti sudah diterima</h2><p>Pengelola akan mencocokkan transfer Anda. Setelah disetujui, kode akses dikirim ke <b id="g-t-email"></b>. Periksa juga folder spam.</p><p>Nomor donasi Anda: <b id="g-t-id"></b>. Simpan nomor ini untuk mengecek status.</p><div class="baris"><button class="ut" data-ke="status">Cek status donasi</button><button data-ke="depan">Ke halaman depan</button></div></div></div>
+
+<div id="g-v-masuk" class="g-l" hidden><form class="g-k" id="g-f-masuk"><h2>Masuk</h2><div><label for="g-m-email">Email</label><input class="g-i" id="g-m-email" type="email" autocomplete="email"></div><div><label for="g-m-kode">Kode akses</label><input class="g-i" id="g-m-kode" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX" maxlength="12"></div>
+<p class="g-e" role="alert" id="g-e-masuk"></p><p role="status" id="g-s-masuk"></p><div class="baris"><button class="ut">Masuk</button><button type="button" id="g-lupa">Kirim ulang kode</button><button type="button" data-ke="depan">Kembali</button></div><p class="g-m">Kode ada di pesan email atau WhatsApp dari pengelola. Seluruh pesan itu boleh langsung ditempel di kolom kode.</p><p><button type="button" class="g-link" data-ke="status">Sudah berdonasi, tetapi belum menerima kode? Cek status donasi</button></p></form></div>
+
+<div id="g-v-status" class="g-l" hidden><form class="g-k" id="g-f-status"><h2>Cek status donasi</h2><div><label for="g-c-id">Nomor donasi</label><input class="g-i" id="g-c-id" autocomplete="off" autocapitalize="characters" placeholder="T261221-AB3CD" maxlength="20"></div><div><label for="g-c-email">Email saat berdonasi</label><input class="g-i" id="g-c-email" type="email" autocomplete="email"></div>
+<p class="g-e" role="alert" id="g-e-status"></p><div class="g-bh" role="status" id="g-h-status" hidden></div><div class="baris"><button class="ut">Cek status</button><button type="button" data-ke="masuk">Ke halaman masuk</button></div></form></div>
+
+<div id="g-v-muat" class="g-l" hidden><div class="g-k" role="status"><h2>Membuka aplikasi</h2><p>Soal sedang disiapkan. Biasanya perlu beberapa detik.</p><div class="g-jalan"><i></i></div></div></div>
+
+<div id="g-v-admin" class="g-l" hidden><form class="g-k" id="g-f-admin"><h2>Halaman admin</h2><div><label for="g-k-admin">Kode admin</label><input class="g-i" id="g-k-admin" type="password" autocomplete="off"><p class="g-m" style="margin-top:6px">Ada di Google Sheets, sheet Pengaturan, baris KODE_ADMIN.</p></div><p class="g-e" role="alert" id="g-e-admin"></p><div class="baris"><button class="ut">Buka</button><button type="button" data-ke="depan">Kembali</button></div></form></div>
+</div></div>
+
+<section class="w g-s" id="g-lain"><h2>Latihan per materi</h2><p class="g-sub">Latihan singkat tanpa batas waktu. Jawaban langsung diperiksa dan dilengkapi pembahasan.</p><div class="g-mu" id="g-mapel"></div>
+<h2 style="margin-top:52px">Cara mendapat akses</h2><ol><li>Pilih nominal donasi, lalu isi nama dan email.</li><li>Transfer sesuai jumlah yang tertera dan unggah buktinya.</li><li>Pengelola memeriksa donasi, lalu kode akses dikirim ke email Anda.</li></ol></section>
+<section class="g-atr" id="g-aturan"><div class="w"><h2>Dasar aturan yang dipakai</h2>
+<dl>
+<dt>Penyelenggaraan TKA</dt><dd>Permendikdasmen Nomor 9 Tahun 2025 tentang Tes Kemampuan Akademik</dd>
+<dt>Pedoman pelaksanaan</dt><dd>Kepmendikdasmen Nomor 56 Tahun 2026, pengganti Kepmendikdasmen Nomor 95/M/2025</dd>
+<dt>Kerangka asesmen (kisi-kisi)</dt><dd>Peraturan Kepala BSKAP Nomor 047/H/AN/2025 untuk SD/MI dan SMP/MTs, Nomor 045/H/AN/2025 untuk SMA/MA dan SMK/MAK</dd>
+<dt>Mata uji SD dan SMP</dt><dd>Matematika dan Bahasa Indonesia, masing-masing 30 soal dalam 75 menit</dd>
+<dt>Mata uji wajib SMA</dt><dd>Bahasa Indonesia 30 soal, Bahasa Inggris 30 soal, dan Matematika 25 soal. Masing-masing 75 menit menurut Siaran Pers Kemendikdasmen Nomor 639/sipers/A6/VII/2026.</dd>
+<dt>Bentuk soal</dt><dd>Pilihan ganda, pilihan ganda kompleks dengan lebih dari satu jawaban benar, dan pilihan ganda kompleks kategori</dd>
+<dt>Nilai</dt><dd>SD dan SMP memakai skala 0 sampai 100, dengan predikat Istimewa mulai 95,00. SMA memakai skala 200 sampai 800, dengan predikat Istimewa mulai 725,00.</dd>
+</dl>
+<div class="g-cat"><h3>Bagian yang merupakan perkiraan</h3><ul>
+<li>Banyak soal setiap materi tidak diatur dalam kerangka asesmen. Pembagian di sini disusun sendiri.</li>
+<li>Batas kategori SD dan SMP, yaitu Baik (76,67) dan Memadai (50,00), berasal dari pemberitaan hasil TKA 2026, bukan dari pedoman resmi.</li>
+<li>Nilai dihitung dari persentase soal yang benar. Soal kompleks dinilai benar jika seluruh jawabannya tepat. Nilai SMA resmi diolah dengan model statistik, jadi angka di sini hanya gambaran.</li>
+<li>Mata uji pilihan SMA belum tersedia.</li>
+<li>Soal dan bacaan ditulis khusus untuk latihan ini, bukan soal resmi.</li>
+</ul></div></div></section>
+<footer class="w g-f"><p>Aplikasi latihan ini dikelola oleh <b id="g-kelola">Rumah Belajar Fatihah</b> dan tidak terhubung dengan Kemendikdasmen. Soal disusun menurut kerangka asesmen TKA, bukan soal resmi, dan hasilnya tidak dapat dipakai sebagai nilai TKA. Informasi resmi tersedia di <a href="https://pusmendik.kemendikdasmen.go.id/tka/" target="_blank" rel="noopener">laman TKA Pusmendik</a>.</p><p id="g-bantu"></p><p><button type="button" class="g-link" data-ke="admin">Admin</button></p></footer></div>
+
+<div id="g-adm" hidden><div class="g-kep"><div class="w"><h2>Halaman admin</h2><div class="baris"><a class="tb g-t" id="g-a-sheet" target="_blank" rel="noopener">Google Sheets</a><button class="g-t" id="g-a-muat">Muat ulang</button><button class="g-t" id="g-a-tutup">Keluar</button></div></div></div>
+<div class="w" style="padding-bottom:64px"><div class="baris g-tab" id="g-a-tab"></div><p class="g-m" id="g-a-info" role="status" style="margin-top:12px"></p><p class="g-e" id="g-a-galat" role="alert"></p><input class="g-i" id="g-a-cari" style="margin-top:14px" placeholder="Cari nama, email, atau nomor donasi" aria-label="Cari"><div id="g-a-isi"></div></div></div>
+<dialog id="g-dlg"></dialog>
+<div id="g-akun" hidden><div class="w"><span id="g-a-nama"></span><span class="baris"><button type="button" id="g-panjang" hidden>Perpanjang</button><button type="button" id="g-lain-p">Keluarkan perangkat lain</button><button type="button" id="g-keluar">Keluar</button></span></div></div>
+<div id="g-app"></div>
+
+<script src="config.js"></script>
+<script>
+{
+const $=i=>document.getElementById('g-'+i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
+const baca=k=>{try{return localStorage.getItem('tka-'+k)}catch{return null}}, simpan=(k,v)=>{try{v==null?localStorage.removeItem('tka-'+k):localStorage.setItem('tka-'+k,v)}catch{}};
+const SERVER=((window.KONFIG||{}).server||'').trim();
+let token=baca('akses'), don=null, terpasang=false;
+
+/* ---------- penghubung ke server Apps Script ---------- */
+async function panggil(f,...a){
+  if(!SERVER||!/^https:\/\/script\.google\.com\/.+\/exec$/.test(SERVER))throw Error('Server belum disambungkan. Pengelola perlu mengisi tautan /exec Apps Script di berkas config.js.');
+  let ulang=/^(infoPublik|infoBayar|cekDonasi|ambilAplikasi|adminData|adminBukti)$/.test(f)?2:0;
+  for(;;)try{const r=await fetch(SERVER,{method:'POST',credentials:'omit',body:JSON.stringify({f,a})}).then(x=>x.json());if(r.galat||!('hasil' in r))throw 0;return r.hasil}
+    catch{if(ulang--<=0)throw Error('Server tidak menjawab. Periksa sambungan internet, lalu coba lagi.');await new Promise(o=>setTimeout(o,1200))}
+}
+const tampil=v=>{['depan','donasi','bayar','tunggu','masuk','status','muat','admin'].forEach(x=>$('v-'+x).hidden=x!==v);$('lain').hidden=$('aturan').hidden=v!=='depan';scrollTo(0,0)};
+async function kerja(tombol,teks,galat,fn){const t=tombol.textContent;galat.textContent='';tombol.textContent=teks;tombol.disabled=true;try{await fn()}catch(x){galat.textContent=x.message}finally{tombol.textContent=t;tombol.disabled=false}}
+
+/* ---------- lima soal contoh gratis ---------- */
+const CONTOH=[
+{j:'SD, Matematika',q:'Ani berenang setiap 6 hari sekali, sedangkan Beni setiap 8 hari sekali. Hari ini mereka berenang bersama. Mereka akan berenang bersama lagi paling cepat … hari lagi.',o:['48','14','24','2'],k:2,p:'KPK dari 6 dan 8 adalah 24.'},
+{j:'SD, Matematika',q:'Di kelas VI terdapat 30 siswa. Sebanyak 2/5 siswa mengikuti pramuka. Banyak siswa yang tidak mengikuti pramuka adalah …',o:['12 siswa','18 siswa','20 siswa','25 siswa'],k:1,p:'Yang ikut 2/5 × 30 = 12 siswa, jadi yang tidak ikut 30 − 12 = 18 siswa.'},
+{j:'SD, Bahasa Indonesia',q:'“Laras memandang payungnya, lalu memandang keranjang kue Nenek yang hanya ditutupi selembar kain.” Kalimat itu menunjukkan bahwa Laras sedang …',o:['ingin membeli kue Nenek','mempertimbangkan untuk menolong Nenek','takut payungnya rusak','heran melihat keranjang kue'],k:1,p:'Laras menimbang antara pulang atau memayungi Nenek yang kehujanan.'},
+{j:'SMP, Matematika',q:'Harga 2 buku dan 3 pensil adalah Rp16.000. Harga 1 buku dan 2 pensil adalah Rp9.000. Harga 1 buku adalah …',o:['Rp5.000','Rp2.000','Rp6.000','Rp4.500'],k:0,p:'Dari kedua persamaan diperoleh harga pensil Rp2.000 dan buku Rp5.000.'},
+{j:'SMP, Matematika',q:'Jarak dua kota pada peta 6 cm. Skala peta 1 : 500.000. Jarak sebenarnya adalah …',o:['3 km','30 km','300 km','50 km'],k:1,p:'6 × 500.000 = 3.000.000 cm = 30 km.'},
+{j:'SMP, Bahasa Indonesia',q:'“Lapak buku itu menempel di tembok stasiun seperti perangko tua pada amplop.” Ungkapan tersebut menggambarkan lapak yang …',o:['berwarna-warni dan menarik perhatian','menjual perangko serta amplop bekas','mudah dipindahkan ke tempat lain','kecil, sudah lama ada, dan melekat di tempat itu'],k:3,p:'Perangko berukuran kecil dan melekat, sedangkan kata “tua” menunjukkan lapak itu sudah lama berada di sana.'},
+{j:'SMA, Matematika',q:'Harga sebuah barang dinaikkan 20%, kemudian diberi diskon 20% dari harga baru. Dibandingkan dengan harga semula, harga akhirnya …',o:['tetap','turun 4%','naik 4%','turun 20%','naik 20%'],k:1,p:'120% × 80% = 96% dari harga semula, jadi turun 4%.'},
+{j:'SMA, Bahasa Inggris',q:'“Fast is good. Correct is better,” said Mrs. Dewi after the new worker made salty bread. What does she mean?',o:['The worker must leave the bakery early.','The bread should be baked more quickly.','Doing the job accurately matters more than speed.','Good workers never make any mistakes.','The worker should bake at home first.'],k:2,p:'Mrs. Dewi menekankan bahwa ketepatan lebih penting daripada kecepatan.'},
+{j:'SMA, Bahasa Indonesia',q:'Ucapan “Perangko bisa kubeli. Yang tidak sanggup kubeli adalah balasannya” menunjukkan bahwa tokoh Bapak …',o:['kekurangan uang untuk membeli perangko','takut tulisannya ditolak','kecewa suratnya tidak dibalas','tidak suka menulis surat','menganggap majalah meminta bayaran'],k:1,p:'Bapak memilih tidak mengirim surat agar tidak perlu menerima penolakan.'}];
+let ke=0,betul=0;const pilihan=()=>CONTOH.filter(q=>q.j.startsWith(J));
+function coba(pilih){const L=pilihan(),q=L[ke],k=$('coba');if(!q){k.innerHTML=`<h3>Anda menjawab ${betul} dari ${L.length} soal dengan benar</h3><p>Simulasi lengkap berisi 25 sampai 30 soal dengan waktu 75 menit.</p><div class="baris"><button class="ut" data-ke="donasi">Donasi dan dapatkan akses</button><button data-c="ulang">Ulangi contoh</button></div>`;return}
+  const s=pilih!=null;k.innerHTML=`<h3>Coba gratis: soal ${ke+1} dari ${L.length}</h3><p class="g-m">${q.j}</p><p>${q.q}</p><div class="g-ops">${q.o.map((o,i)=>`<button class="g-op ${s?i===q.k?'ok':i===pilih?'no':'':''}" data-c="${i}" ${s?'disabled':''}><b>${'ABCDE'[i]}</b><span>${o}</span></button>`).join('')}</div>${s?`<p class="g-bh"><strong>${pilih===q.k?'Benar.':'Belum tepat.'}</strong> ${q.p}</p><div><button class="ut" data-c="lanjut">${ke<L.length-1?'Soal berikutnya':'Lihat hasil'}</button></div>`:''}`}
+$('coba').onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(c==null)return;if(c==='ulang'){ke=betul=0;coba()}else if(c==='lanjut'){ke++;coba()}else{if(+c===pilihan()[ke].k)betul++;coba(+c)}};
+
+/* ---------- beranda seperti aplikasi ---------- */
+const MP={MAT:'Matematika',BIN:'Bahasa Indonesia',ING:'Bahasa Inggris'},JN={SD:'SD/MI',SMP:'SMP/MTs',SMA:'SMA/MA/SMK'};
+const MPJ={SD:['MAT','BIN'],SMP:['MAT','BIN'],SMA:['BIN','ING','MAT']},KOMP=['Pemahaman tekstual','Pemahaman inferensial','Evaluasi dan apresiasi'];
+const ELM={SD:['Bilangan','Geometri dan Pengukuran','Data'],SMP:['Bilangan','Aljabar','Geometri dan Pengukuran','Data dan Peluang'],SMA:['Bilangan','Aljabar','Geometri dan Pengukuran','Trigonometri','Data dan Peluang']};
+const KET=(j,m)=>m==='MAT'?'Angka soal dibuat baru pada setiap paket.':m==='ING'?'6 bacaan 200 sampai 350 kata, tingkat A2 dan B1.':`${j==='SMA'?6:12} bacaan ${j==='SD'?'150 sampai 200':'sekitar 200'} kata, teks informasi dan teks fiksi.`;
+let J=baca('jenjang')||'SD';
+function beranda(){$('pintu').querySelectorAll('.g-seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.j===J));
+  $('sim').innerHTML=MPJ[J].map(m=>`<button data-kunci="${m}">Simulasi ${MP[m]}</button>`).join('');
+  $('mapel').innerHTML=MPJ[J].map(m=>`<div><h3>${MP[m]} ${JN[J]}</h3><p class="ket">${KET(J,m)}</p><div class="g-lt">${(m==='MAT'?ELM[J]:KOMP).map(e=>`<button data-kunci="${m}">${e}<span>${m==='MAT'||J!=='SD'||e!==KOMP[2]?10:6} soal</span></button>`).join('')}</div></div>`).join('');
+  ke=betul=0;coba()}
+$('pintu').querySelector('.g-seg').onclick=e=>{const j=e.target.dataset.j;if(j){J=j;simpan('jenjang',J);beranda()}};
+$('pintu').addEventListener('click',e=>{const b=e.target.closest('[data-kunci]');if(!b)return;
+  kotak(`<h2>Mulai berlatih</h2><p><b>${esc(b.textContent.replace(/\d+ soal$/,''))}</b>, ${JN[J]}, tersedia untuk peserta yang sudah berdonasi.</p><p>Sudah punya kode akses? Masuk, lalu jenjang ${JN[J]} langsung terbuka.</p><div class="baris"><button class="ut" data-x data-ke2="masuk">Masuk</button><button data-x data-ke2="donasi">Donasi dan dapatkan akses</button><button type="button" data-x>Batal</button></div>`);
+  $('dlg').querySelectorAll('[data-ke2]').forEach(x=>x.addEventListener('click',()=>tampil(x.dataset.ke2)))});
+
+/* ---------- donasi ---------- */
+function isiInfo(x){if(x.nama)$('merek').textContent=document.title=x.nama;if(x.pengelola)$('kelola').textContent=x.pengelola;
+  $('tujuan').textContent=x.siap?x.tujuan:'Donasi belum dibuka oleh pengelola.';$('masa').textContent=`Minimal ${rp(x.minimal)}. Akses berlaku ${x.masa?x.masa+' hari':'tanpa batas waktu'} setelah donasi disetujui.`;
+  $('nom').innerHTML=x.pilihan.map(n=>`<button type="button" data-n="${+n}" aria-pressed="false">${rp(n)}</button>`).join('');
+  if(x.wa)$('bantu').innerHTML=`Bantuan: <a href="https://wa.me/${esc(x.wa)}" target="_blank" rel="noopener">WhatsApp ${esc(x.wa)}</a>`}
+const angka=()=>Number($('nominal').value.replace(/\D/g,''));
+const tandai=()=>[...$('nom').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===angka()));
+$('nom').onclick=e=>{if(e.target.dataset.n){$('nominal').value=Number(e.target.dataset.n).toLocaleString('id-ID');tandai()}};
+$('nominal').oninput=e=>{const n=angka();e.target.value=n?n.toLocaleString('id-ID'):'';tandai()};
+$('pintu').addEventListener('click',e=>{const v=e.target.closest('[data-ke]')?.dataset.ke;if(v==='admin')bukaAdmin();else if(v)tampil(v)});
+$('ke-aturan').onclick=e=>{e.preventDefault();tampil('depan');$('aturan').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('f-donasi').onsubmit=e=>{e.preventDefault();const g=$('e-donasi');if(!$('setuju').checked)return g.textContent='Centang persetujuan terlebih dahulu.';
+  kerja(e.target.querySelector('.ut'),'Memproses …',g,async()=>{const r=await panggil('daftarDonasi',{nama:$('nama').value,email:$('email').value,wa:$('wa').value,nominal:angka(),setuju:true,situs:$('situs').value});if(!r.ok)throw Error(r.pesan);simpan('donasi',JSON.stringify({id:r.id,kunci:r.kunci}));bayar(r,$('email').value)})};
+function bayar(r,email){don=r;$('total').textContent=rp(r.total);$('id').textContent=r.id;$('rekening').textContent=r.rekening;$('rek').hidden=!r.rekening;$('qris').hidden=!r.qris;if(/^data:image\//.test(r.qris))$('qr').src=r.qris;$('t-email').textContent=email;$('t-id').textContent=$('c-id').value=r.id;$('c-email').value=$('m-email').value=email;tampil('bayar')}
+$('batal').onclick=()=>{don=null;simpan('donasi',null);tampil('depan')};
+const kecilkan=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),m=new Image;m.onload=()=>{const s=Math.min(1,1400/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=Math.round(m.width*s);c.height=Math.round(m.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(m,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8))};m.onerror=()=>no(Error('Berkas ini bukan gambar yang dapat dibaca.'));m.src=u});
+$('kirim').onclick=e=>{const f=$('bukti').files[0],g=$('e-bukti');if(!f)return g.textContent='Pilih gambar bukti transfer dahulu.';
+  kerja(e.target,'Mengirim …',g,async()=>{const r=await panggil('kirimBukti',don.id,don.kunci,await kecilkan(f));if(!r.ok)throw Error(r.pesan);simpan('donasi',null);tampil('tunggu')})};
+
+/* ---------- masuk ---------- */
+$('f-masuk').onsubmit=e=>{e.preventDefault();$('s-masuk').textContent='';kerja(e.target.querySelector('.ut'),'Memeriksa …',$('e-masuk'),async()=>{const r=await panggil('masuk',$('m-email').value,$('m-kode').value);if(!r.ok)throw Error(r.pesan);token=r.token;simpan('akses',token);simpan('email',token.split('|')[0]);$('m-kode').value='';tampil('muat');await buka()})};
+$('lupa').onclick=e=>{if(!$('m-email').value)return $('e-masuk').textContent='Isi email dahulu.';kerja(e.target,'Mengirim …',$('e-masuk'),async()=>{const r=await panggil('kirimUlangKode',$('m-email').value);if(!r.ok)throw Error(r.pesan);$('s-masuk').textContent='Jika email ini terdaftar, kode akses sedang dikirim. Periksa juga folder spam.'})};
+/* kolom kode: merapikan tulisan, atau mengambil email dan kode dari pesan yang ditempel utuh */
+const rapi=t=>{t=t.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);return t.length>4?t.slice(0,4)+'-'+t.slice(4):t};
+const bacaPesan=t=>{const k=/Kode akses:\s*([A-Z0-9]{4}-?[A-Z0-9]{4})/i.exec(t),e=/Email:\s*(\S+@\S+)/i.exec(t);if(!k)return false;$('m-kode').value=rapi(k[1]);if(e)$('m-email').value=e[1];return true};
+$('m-kode').oninput=e=>{const i=e.target;if(i.selectionStart===i.value.length)i.value=rapi(i.value)};
+$('m-kode').onblur=e=>{e.target.value=rapi(e.target.value)};
+$('m-kode').onpaste=e=>{const t=e.clipboardData.getData('text');e.preventDefault();if(!bacaPesan(t))$('m-kode').value=rapi(t);else $('s-masuk').textContent='Email dan kode terisi dari pesan. Tekan Masuk.'};
+const STATUS={'Belum bayar':'Bukti transfer belum kami terima. Buka situs ini di perangkat yang dipakai berdonasi untuk mengunggahnya, atau hubungi pengelola.','Menunggu':'Bukti sudah diterima dan sedang menunggu pemeriksaan pengelola.','Disetujui':'Donasi sudah diterima. Kode akses dikirim ke email Anda. Jika tidak ada di kotak masuk maupun spam, pakai tombol Kirim ulang kode di halaman masuk.','Ditolak':'Donasi ini belum dapat diterima. Hubungi pengelola untuk mengetahui alasannya.'};
+$('f-status').onsubmit=e=>{e.preventDefault();const h=$('h-status');h.hidden=true;kerja(e.target.querySelector('.ut'),'Memeriksa …',$('e-status'),async()=>{const r=await panggil('cekDonasi',$('c-id').value,$('c-email').value);if(!r.ok)throw Error(r.pesan);h.innerHTML=`<strong>${esc(r.status)}</strong>, ${rp(r.total)}, ${esc(r.waktu)}<br>${esc(STATUS[r.status]||'Hubungi pengelola.')}`;h.hidden=false;$('m-email').value=$('c-email').value})};
+async function buka(){let r;try{r=await panggil('ambilAplikasi',token)}catch(x){tampil('masuk');throw x}
+  if(!r.ok){token=null;simpan('akses',null);tampil('masuk');throw Error(r.pesan)}
+  const dekat=r.sisa!=null&&r.sisa<=14;$('a-nama').textContent=`${r.nama}, akses sampai ${r.sampai}${dekat?`. Tersisa ${r.sisa} hari`:''}`;$('akun').classList.toggle('habis',dekat);$('panjang').hidden=!dekat;$('nama').value=r.nama;$('email').value=r.email;$('pintu').hidden=true;$('akun').hidden=false;scrollTo(0,0);if(terpasang)return;terpasang=true;
+  try{const k='tka.'+r.email+'.jenjang';if(!localStorage.getItem(k))localStorage.setItem(k,JSON.stringify(J))}catch{}
+  window.TKA_AKUN={nama:r.nama,email:r.email,riwayat:r.riwayat};window.catatNilai=n=>panggil('catatNilai',token,n).catch(()=>{});
+  const d=new DOMParser().parseFromString(r.html,'text/html'),kode=[...d.querySelectorAll('script')];kode.forEach(s=>s.remove());
+  [...d.head.querySelectorAll('style'),...d.body.childNodes].forEach(n=>$('app').append(document.importNode(n,true)));
+  kode.forEach(s=>{const x=document.createElement('script');x.text=s.textContent;document.body.append(x)})}
+$('panjang').onclick=()=>{$('app').hidden=$('akun').hidden=true;$('pintu').hidden=false;tampil('donasi')};
+$('lain-p').onclick=()=>tanya('Keluarkan perangkat lain?','<p>Perangkat lain yang memakai kode Anda harus masuk lagi. Perangkat ini tetap masuk.</p>','Ya, keluarkan',()=>panggil('keluarLain',token));
+$('keluar').onclick=async e=>{e.target.disabled=true;const t=token;simpan('akses',null);try{await panggil('keluar',t)}catch{}location.replace(location.pathname)};
+
+/* ---------- admin ---------- */
+let kAdm=null,D=null,tab='Menunggu';try{kAdm=sessionStorage.getItem('tka-admin')}catch{}
+const setAdm=t=>{kAdm=t;try{t?sessionStorage.setItem('tka-admin',t):sessionStorage.removeItem('tka-admin')}catch{}};
+$('f-admin').onsubmit=e=>{e.preventDefault();kerja(e.target.querySelector('.ut'),'Memeriksa …',$('e-admin'),async()=>{const r=await panggil('masukAdmin',$('k-admin').value);if(!r.ok)throw Error(r.pesan);$('k-admin').value='';setAdm(r.token);await bukaAdmin()})};
+function tutupAdmin(p){setAdm(null);D=null;if($('dlg').open)$('dlg').close();$('adm').hidden=true;$('pintu').hidden=false;tampil(p?'admin':'depan');$('e-admin').textContent=p||''}
+const sah=r=>{if(r.keluar){tutupAdmin(r.pesan);return false}return true};
+async function bukaAdmin(){if(!kAdm)return tampil('admin');$('a-info').textContent='Memuat data …';$('a-galat').textContent='';
+  try{const r=await panggil('adminData',kAdm);if(!sah(r))return;D=r;$('pintu').hidden=$('akun').hidden=$('app').hidden=true;$('adm').hidden=false;$('a-sheet').href=r.sheet;lukis()}catch(x){if(D)$('a-galat').textContent=x.message;else{tampil('admin');$('e-admin').textContent=x.message}}}
+function lukis(){const n=s=>D.donasi.filter(x=>x.status===s).length,q=$('a-cari').value.toLowerCase(),cocok=x=>!q||`${x.nama} ${x.email} ${x.id||''}`.toLowerCase().includes(q),b=(a,e,t,u)=>`<button class="${u?'ut':''}" data-a="${a}" data-e="${esc(e)}">${t}</button>`;
+  $('a-tab').innerHTML=[['Menunggu',`Perlu diperiksa (${n('Menunggu')})`],['Belum bayar',`Belum kirim bukti (${n('Belum bayar')})`],['Riwayat','Riwayat'],['Anggota',`Anggota (${D.anggota.length})`]].map(([v,t])=>`<button data-tab="${v}" aria-pressed="${v===tab}">${t}</button>`).join('');
+  $('a-info').textContent=`Sisa kuota email hari ini: ${D.email}.`;
+  const h=tab==='Anggota'?D.anggota.filter(cocok).map(x=>`<div class="g-dn"><div><h3>${esc(x.nama)} <span class="g-cap">${x.aktif?'Aktif':'Nonaktif'}</span></h3><p>${esc(x.email)}</p><p class="g-m">Berlaku sampai ${esc(x.sampai)}${x.login?'. Terakhir masuk '+esc(x.login):'. Belum pernah masuk'}</p></div><div class="baris">${b('kirim',x.email,'Kirim kode')}${b(x.aktif?'mati':'nyala',x.email,x.aktif?'Nonaktifkan':'Aktifkan')}</div></div>`)
+   :D.donasi.filter(x=>cocok(x)&&(tab==='Riwayat'?!['Menunggu','Belum bayar'].includes(x.status):x.status===tab)).map(x=>`<div class="g-dn"><div><h3>${esc(x.nama)} <span class="g-cap ${x.status==='Menunggu'?'Menunggu':''}">${esc(x.status)}</span></h3><p class="u">Rp${esc(x.total)}</p><p>${esc(x.email)}${x.wa?', WA '+esc(x.wa):''}</p><p class="g-m">${esc(x.id)}, ${esc(x.waktu)}${x.catatan?'. '+esc(x.catatan):''}</p></div><div class="baris">${x.bukti?b('bukti',x.id,'Lihat bukti'):''}${x.status!=='Disetujui'?b('terima',x.id,'Terima',1):''}${['Menunggu','Belum bayar'].includes(x.status)?b('tolak',x.id,'Tolak'):''}</div></div>`);
+  $('a-isi').innerHTML=(tab==='Anggota'?`<div style="margin-top:14px">${b('tambah','','Tambah anggota')}</div>`:'')+(h.join('')||'<p style="padding-block:28px">Tidak ada data di bagian ini.</p>')}
+$('a-cari').oninput=()=>lukis();$('a-tab').onclick=e=>{if(e.target.dataset.tab){tab=e.target.dataset.tab;$('a-cari').value='';lukis()}};$('a-muat').onclick=()=>bukaAdmin();
+$('a-tutup').onclick=()=>{const t=kAdm;tutupAdmin();panggil('keluarAdmin',t).catch(()=>{})};
+const kotak=h=>{$('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>$('dlg').close())}, TUTUP='<button type="button" data-x>Tutup</button>';
+function tanya(judul,isi,label,fn){kotak(`<h2>${judul}</h2>${isi}<p class="g-e" role="alert" id="g-q-e"></p><div class="baris"><button class="ut" id="g-q-ya">${label}</button><button type="button" data-x>Batal</button></div>`);
+  $('q-ya').onclick=e=>kerja(e.target,'Memproses …',$('q-e'),async()=>{const r=await fn();if(!sah(r))return;if(!r.ok)throw Error(r.pesan);if(r.teks)hasilKode(r);else if('jumlah' in r)return kotak(`<h2>Selesai</h2><p>${r.jumlah?`${+r.jumlah} perangkat lain sudah dikeluarkan.`:'Tidak ada perangkat lain yang sedang masuk.'}</p>${TUTUP}`);else $('dlg').close();await bukaAdmin()})}
+function hasilKode(r){kotak(`<h2>Akses sudah aktif</h2><p>${r.terkirim?`Kode sudah dikirim ke ${esc(r.email)}. Anda juga bisa mengirimnya lewat WhatsApp.`:'<b>Email gagal terkirim.</b> Kirim kodenya lewat WhatsApp.'}</p><textarea id="g-q-t" readonly aria-label="Pesan berisi kode akses">${esc(r.teks)}</textarea><div class="baris"><a class="tb ut" target="_blank" rel="noopener" href="https://wa.me/${esc(r.wa)}?text=${encodeURIComponent(r.teks)}">Kirim lewat WhatsApp</a><button id="g-q-s">Salin pesan</button>${TUTUP}</div>`);
+  $('q-s').onclick=async e=>{try{await navigator.clipboard.writeText(r.teks);e.target.textContent='Tersalin'}catch{$('q-t').select();e.target.textContent='Tekan Ctrl+C'}}}
+$('a-isi').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const v=b.dataset.e,x=D.donasi.find(y=>y.id===v),siapa=x?`<p><b>${esc(x.nama)}</b>, Rp${esc(x.total)}</p>`:'';
+  ({terima:()=>tanya('Terima donasi ini?',siapa+`<p>Pastikan uangnya sudah masuk ke rekening, karena gambar bukti bisa dipalsukan. Kode akses langsung dikirim ke ${esc(x.email)}.</p>`,'Ya, terima',()=>panggil('adminTerima',kAdm,v)),
+  tolak:()=>tanya('Tolak donasi ini?',siapa+'<div><label for="g-q-al">Alasan (hanya untuk catatan Anda)</label><input class="g-i" id="g-q-al" maxlength="200"></div>','Ya, tolak',()=>panggil('adminTolak',kAdm,v,$('q-al').value)),
+  kirim:()=>tanya('Kirim ulang kode?',`<p>Kode akses dikirim ke ${esc(v)}.</p>`,'Kirim',()=>panggil('adminKirim',kAdm,v)),
+  mati:()=>tanya('Nonaktifkan akses?',`<p>${esc(v)} tidak bisa masuk lagi sampai diaktifkan.</p>`,'Nonaktifkan',()=>panggil('adminAkses',kAdm,v,false)),
+  nyala:()=>tanya('Aktifkan akses?',`<p>${esc(v)} bisa masuk lagi dengan kode yang sama. Masa aktif dihitung mulai hari ini.</p>`,'Aktifkan',()=>panggil('adminAkses',kAdm,v,true)),
+  tambah:()=>tanya('Tambah anggota tanpa donasi','<div><label for="g-q-n">Nama</label><input class="g-i" id="g-q-n" maxlength="60"></div><div><label for="g-q-m">Email</label><input class="g-i" id="g-q-m" type="email"></div><div><label for="g-q-w">WhatsApp (boleh kosong)</label><input class="g-i" id="g-q-w" inputmode="tel"></div>','Tambah',()=>panggil('adminTambah',kAdm,{nama:$('q-n').value,email:$('q-m').value,wa:$('q-w').value})),
+  bukti:async()=>{kotak('<p>Memuat bukti …</p>'+TUTUP);try{const r=await panggil('adminBukti',kAdm,v);if(!sah(r))return;kotak(`<h3>Bukti ${esc(x.nama)}, seharusnya Rp${esc(x.total)}</h3>${r.ok&&/^data:image\/jpeg;base64,[\w+/=]+$/.test(r.gambar)?`<img src="${r.gambar}" alt="Bukti transfer">`:`<p class="g-e">${esc(r.pesan||'Gambar tidak dapat dibuka.')}</p>`}${TUTUP}`)}catch(y){kotak(`<p class="g-e">${esc(y.message)}</p>${TUTUP}`)}}})[b.dataset.a]()};
+
+/* ---------- mulai ---------- */
+beranda();panggil('infoPublik').then(isiInfo).catch(x=>{$('tujuan').textContent=x.message});
+/* Di Netlify alamat dibaca langsung. Di Apps Script halaman berada dalam bingkai, jadi alamat dibaca lewat google.script.url. */
+function mulai(arah,tautan,GAS){
+$('m-email').value=baca('email')||'';
+let dariTautan=false;if(arah==='masuk'&&tautan)try{const [k,e]=tautan.split('/');if(e){$('m-email').value=decodeURIComponent(e);$('m-kode').value=rapi(k);$('s-masuk').textContent='Email dan kode sudah terisi. Tekan Masuk.';dariTautan=true}}catch{}
+if(!GAS&&(arah||tautan))history.replaceState(null,'',location.pathname);
+if(arah==='admin')bukaAdmin();
+else if(token&&!(dariTautan&&token.split('|')[0]!==$('m-email').value.toLowerCase())){tampil('muat');buka().catch(x=>{if(terpasang)return;tampil('masuk');$('e-masuk').textContent=x.message})}
+else{let l=null;try{l=JSON.parse(baca('donasi'))}catch{}
+  if(arah==='masuk'||arah==='donasi')tampil(arah);
+  else if(l?.id)panggil('infoBayar',l.id,l.kunci).then(r=>r.ok?bayar(r,r.email):simpan('donasi',null)).catch(()=>{})}
+}
+const G=window.google&&google.script&&google.script.url;
+if(G)G.getLocation(l=>mulai((l.parameter||{}).buka||'',l.hash||'',true));
+else mulai(new URLSearchParams(location.search).get('buka')||'',location.hash.slice(1),false);
+}
+</script></body></html>
